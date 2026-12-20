@@ -126,6 +126,7 @@ DllExport void MDD_SerialPackagerDestructor(void* p_package) {
 /** Set byte position in package (if bit offset != 0 it will be set to 0).
  */
 DllExport void MDD_SerialPackagerSetPos(void* p_package, int pos) {
+    assert(NULL != p_package);
     SerialPackager* pkg = (SerialPackager*) p_package;
     pkg->pos = (unsigned int) pos;
     pkg->bitOffset = 0;
@@ -134,6 +135,7 @@ DllExport void MDD_SerialPackagerSetPos(void* p_package, int pos) {
 /** Get byte position in package.
  */
 DllExport int MDD_SerialPackagerGetPos(void* p_package) {
+    assert(NULL != p_package);
     SerialPackager* pkg = (SerialPackager*) p_package;
     return pkg->pos;
 }
@@ -141,6 +143,7 @@ DllExport int MDD_SerialPackagerGetPos(void* p_package) {
 /** Get bit offset in package.
  */
 DllExport int MDD_SerialPackagerGetBitOffset(void* p_package) {
+    assert(NULL != p_package);
     SerialPackager* pkg = (SerialPackager*) p_package;
     return pkg->bitOffset;
 }
@@ -148,6 +151,7 @@ DllExport int MDD_SerialPackagerGetBitOffset(void* p_package) {
 /** Get size of package data buffer.
  */
 DllExport int MDD_SerialPackagerGetSize(void* p_package) {
+    assert(NULL != p_package);
     SerialPackager* pkg = (SerialPackager*) p_package;
     return pkg->size;
 }
@@ -158,8 +162,9 @@ DllExport int MDD_SerialPackagerGetSize(void* p_package) {
  * @return pointer to the payload.
  */
 const char *  MDD_SerialPackagerGetData(void* p_package) {
+    assert(NULL != p_package);
     SerialPackager* pkg = (SerialPackager*) p_package;
-    return pkg ? (const char*)pkg->data : "";
+    return (const char*)pkg->data;
 }
 
 /** Copy data into the packager's payload data buffer.
@@ -175,8 +180,9 @@ const char *  MDD_SerialPackagerGetData(void* p_package) {
  * @return 0 if successful, 1 otherwise.
  */
 int MDD_SerialPackagerSetDataWithErrorReturn(void* p_package, const char * data, int size) {
+    assert(NULL != p_package);
     SerialPackager* pkg = (SerialPackager*) p_package;
-    if (pkg && (unsigned int) size <= pkg->allocSize) {
+    if ((unsigned int) size <= pkg->allocSize) {
         memcpy(pkg->data, data, size);
         pkg->pos = 0;
         pkg->bitOffset = 0;
@@ -197,6 +203,7 @@ int MDD_SerialPackagerSetDataWithErrorReturn(void* p_package, const char * data,
  * @param[in] p_packager pointer to the SerialPackager
  */
 DllExport void MDD_SerialPackagerPrint(void* p_package) {
+    assert(NULL != p_package);
     SerialPackager* pkg = (SerialPackager*) p_package;
     unsigned int j;
 
@@ -215,6 +222,7 @@ DllExport void MDD_SerialPackagerPrint(void* p_package) {
 /** Set payload bytes to 0. Reset pos and bitOffset to 0.
  */
 DllExport void MDD_SerialPackagerClear(void* p_package) {
+    assert(NULL != p_package);
     SerialPackager* pkg = (SerialPackager*) p_package;
     memset(pkg->data,0, pkg->size);
     pkg->pos = 0;
@@ -224,6 +232,7 @@ DllExport void MDD_SerialPackagerClear(void* p_package) {
 /** If there is a bit offset, align pos to next byte boundary after bit offset
  */
 DllExport void MDD_SerialPackagerAlignToByteBoundary(SerialPackager* p_package) {
+    assert(NULL != p_package);
     SerialPackager* pkg = (SerialPackager*) p_package;
     pkg->pos += pkg->bitOffset % 8 == 0 ?
                 pkg->bitOffset / 8 :
@@ -241,6 +250,7 @@ DllExport void MDD_SerialPackagerAlignToByteBoundary(SerialPackager* p_package) 
  * @param[in] endian byte order
  */
 DllExport void MDD_SerialPackagerAddInteger(void* p_package, const int * u, size_t n, int endian) {
+    assert(NULL != p_package);
     SerialPackager* pkg = (SerialPackager*) p_package;
     if (pkg->bitOffset != 0) {
         MDD_SerialPackagerAlignToByteBoundary(pkg);
@@ -273,6 +283,7 @@ DllExport void MDD_SerialPackagerAddInteger(void* p_package, const int * u, size
  * @param[in] endian requested byte order
  */
 DllExport void MDD_SerialPackagerGetInteger(void* p_package, int * y, int n, int endian) {
+    assert(NULL != p_package);
     SerialPackager* pkg = (SerialPackager*) p_package;
     if (pkg->bitOffset != 0) {
         MDD_SerialPackagerAlignToByteBoundary(pkg);
@@ -305,6 +316,7 @@ DllExport void MDD_SerialPackagerGetInteger(void* p_package, int * y, int n, int
  * @param[in] endian byte order
  */
 DllExport void MDD_SerialPackagerAddDouble(void* p_package, const double * u, size_t n, int endian) {
+    assert(NULL != p_package);
     SerialPackager* pkg = (SerialPackager*) p_package;
     if (pkg->bitOffset != 0) {
         MDD_SerialPackagerAlignToByteBoundary(pkg);
@@ -336,6 +348,7 @@ DllExport void MDD_SerialPackagerAddDouble(void* p_package, const double * u, si
  * @param[in] endian requested byte order
  */
 DllExport void MDD_SerialPackagerGetDouble(void* p_package, double * y, int n, int endian) {
+    assert(NULL != p_package);
     SerialPackager* pkg = (SerialPackager*) p_package;
     if (pkg->bitOffset != 0) {
         MDD_SerialPackagerAlignToByteBoundary(pkg);
@@ -367,6 +380,7 @@ DllExport void MDD_SerialPackagerGetDouble(void* p_package, double * y, int n, i
  * @param[in] endian byte order
  */
 DllExport void MDD_SerialPackagerAddDoubleAsFloat(void* p_package, const double * u, size_t n, int endian) {
+    assert(NULL != p_package);
     SerialPackager* pkg = (SerialPackager*) p_package;
     if (pkg->bitOffset != 0) {
         MDD_SerialPackagerAlignToByteBoundary(pkg);
@@ -402,6 +416,7 @@ DllExport void MDD_SerialPackagerAddDoubleAsFloat(void* p_package, const double 
  * @param[in] endian requested byte order
  */
 DllExport void MDD_SerialPackagerGetFloatAsDouble(void* p_package, double * y, int n, int endian) {
+    assert(NULL != p_package);
     SerialPackager* pkg = (SerialPackager*) p_package;
     if (pkg->bitOffset != 0) {
         MDD_SerialPackagerAlignToByteBoundary(pkg);
@@ -439,6 +454,7 @@ DllExport void MDD_SerialPackagerGetFloatAsDouble(void* p_package, double * y, i
  * @param[in] bufferSize buffer size that was reserved for that string
  */
 DllExport void MDD_SerialPackagerAddString(void* p_package, const char* u, int bufferSize) {
+    assert(NULL != p_package);
     SerialPackager* pkg = (SerialPackager*) p_package;
 
     if (pkg->bitOffset != 0) {
@@ -467,6 +483,7 @@ DllExport void MDD_SerialPackagerAddString(void* p_package, const char* u, int b
  * @return Extracted String value (null terminated)
  */
 DllExport const char* MDD_SerialPackagerGetString(void* p_package, int bufferSize) {
+    assert(NULL != p_package);
     SerialPackager* pkg = (SerialPackager*) p_package;
     unsigned char* pNull;
     char* y;
@@ -506,6 +523,7 @@ DllExport const char* MDD_SerialPackagerGetString(void* p_package, int bufferSiz
  * @return Extracted integer value
  */
 DllExport int MDD_SerialPackagerIntegerBitunpack(void* p_package, int bitOffset, int width) {
+    assert(NULL != p_package);
     SerialPackager* pkg = (SerialPackager*) p_package;
     unsigned char bits[32];
     unsigned int i,j, posEnd, posStart, factor = 1, data = 0;
@@ -557,6 +575,7 @@ DllExport int MDD_SerialPackagerIntegerBitunpack(void* p_package, int bitOffset,
  * @return Extracted integer value
  */
 DllExport int MDD_SerialPackagerIntegerBitunpack2(void* p_package, int bitOffset, int width) {
+    assert(NULL != p_package);
     SerialPackager* pkg = (SerialPackager*) p_package;
 
     return MDD_SerialPackagerIntegerBitunpack(p_package, pkg->bitOffset + bitOffset, width);
@@ -573,6 +592,7 @@ DllExport int MDD_SerialPackagerIntegerBitunpack2(void* p_package, int bitOffset
  * @param[in] data integer value that shall be encoded into package
  */
 DllExport void MDD_SerialPackagerIntegerBitpack(void* p_package, int bitOffset, int width, int data) {
+    assert(NULL != p_package);
     SerialPackager* pkg = (SerialPackager*) p_package;
     unsigned char bits[40];
     unsigned int i, j, posEnd;
@@ -618,6 +638,7 @@ DllExport void MDD_SerialPackagerIntegerBitpack(void* p_package, int bitOffset, 
  * @param[in] data integer value that shall be encoded into package
  */
 DllExport void MDD_SerialPackagerIntegerBitpack2(void* p_package, int bitOffset, int width, int data) {
+    assert(NULL != p_package);
     SerialPackager* pkg = (SerialPackager*) p_package;
 
     MDD_SerialPackagerIntegerBitpack(p_package, pkg->bitOffset + bitOffset, width, data);
